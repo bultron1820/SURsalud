@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel principal | SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>SURSalud</h1>
+        <p>Tu salud, nuestra prioridad</p>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </header>
+
+    <main class="panel">
+        <h2>Bienvenido a SURSalud</h2>
+
+        <p>
+            Has iniciado sesión como:
+            <strong th:text="${correo}">usuario@correo.com</strong>
+        </p>
+
+        <div class="menu-panel">
+
+            <a th:href="@{/citas}">
+                <h3>Mis citas</h3>
+                <p>Consulta y administra las citas médicas.</p>
+            </a>
+
+            <a th:href="@{/citas/nueva}">
+                <h3>Solicitar cita</h3>
+                <p>Agenda una nueva consulta médica.</p>
+            </a>
+
+            <a th:href="@{/medicos}">
+                <h3>Médicos</h3>
+                <p>Consulta los médicos disponibles.</p>
+            </a>
+
+            <a th:href="@{/disponibilidades}">
+                <h3>Disponibilidad</h3>
+                <p>Consulta los horarios médicos.</p>
+            </a>
+
+            <a th:href="@{/pacientes}">
+                <h3>Pacientes</h3>
+                <p>Consulta los pacientes registrados.</p>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>

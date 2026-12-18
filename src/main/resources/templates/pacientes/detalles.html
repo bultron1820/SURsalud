@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del paciente | SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="encabezado">
+    <h1>SURSalud</h1>
+    <a th:href="@{/pacientes}" style="color:white;">Volver</a>
+</header>
+
+<main class="panel">
+    <h2>Información del paciente</h2>
+
+    <div class="login-container" style="max-width:600px; text-align:left;">
+        <p><strong>Nombre:</strong>
+            <span th:text="${paciente.usuario.nombre}"></span>
+        </p>
+
+        <p><strong>Correo:</strong>
+            <span th:text="${paciente.usuario.email}"></span>
+        </p>
+
+        <p><strong>Documento:</strong>
+            <span th:text="${paciente.documento}"></span>
+        </p>
+
+        <p><strong>Teléfono:</strong>
+            <span th:text="${paciente.telefono}"></span>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>

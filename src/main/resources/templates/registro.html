@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<p th:if="${error}" th:text="${error}" class="error"></p>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <h1>SURSalud</h1>
+        <p>Tu salud, nuestra prioridad</p>
+
+        <h2>Crear cuenta</h2>
+
+        <div class="mensaje error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/registro}" method="post">
+
+            <label>Nombre completo</label>
+            <input type="text" name="nombre"
+                   placeholder="Tu nombre completo" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" name="email"
+                   placeholder="Tu correo electrónico" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password"
+                   placeholder="Crea una contraseña" required minlength="6">
+
+            <label>Documento</label>
+            <input type="text" name="documento"
+                   placeholder="Número de documento" required>
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono"
+                   placeholder="Número de teléfono" required>
+
+            <button type="submit">Registrarme</button>
+
+        </form>
+
+        <p>¿Ya tienes una cuenta?</p>
+        <a th:href="@{/login}">Iniciar sesión</a>
+    </div>
+
+</body>
+</html>

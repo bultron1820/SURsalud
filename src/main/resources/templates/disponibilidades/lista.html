@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Disponibilidades - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Disponibilidad de médicos</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <br><br>
+    <a th:href="@{/disponibilidades/nueva}">Registrar disponibilidad</a>
+
+    <p th:if="${#lists.isEmpty(disponibilidades)}">
+        No hay disponibilidades registradas.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(disponibilidades)}">
+        <thead>
+        <tr>
+            <th>Médico</th>
+            <th>Fecha</th>
+            <th>Hora inicial</th>
+            <th>Hora final</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="disponibilidad : ${disponibilidades}">
+            <td th:text="${disponibilidad.medico.usuario.nombre}"></td>
+            <td th:text="${disponibilidad.fecha}"></td>
+            <td th:text="${disponibilidad.horaInicio}"></td>
+            <td th:text="${disponibilidad.horaFin}"></td>
+            <td th:text="${disponibilidad.disponible ? 'Disponible' : 'No disponible'}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes | SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="encabezado">
+    <h1>SURSalud - Pacientes</h1>
+    <a th:href="@{/inicio}" style="color:white;">Volver al inicio</a>
+</header>
+
+<main class="panel">
+    <h2>Pacientes registrados</h2>
+
+    <div class="mensaje" th:if="${#lists.isEmpty(pacientes)}">
+        No hay pacientes registrados.
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%; background:white; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th style="padding:15px;">Nombre</th>
+                    <th style="padding:15px;">Documento</th>
+                    <th style="padding:15px;">Teléfono</th>
+                    <th style="padding:15px;">Correo</th>
+                    <th style="padding:15px;">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="paciente : ${pacientes}">
+                    <td th:text="${paciente.usuario.nombre}" style="padding:15px;"></td>
+                    <td th:text="${paciente.documento}" style="padding:15px;"></td>
+                    <td th:text="${paciente.telefono}" style="padding:15px;"></td>
+                    <td th:text="${paciente.usuario.email}" style="padding:15px;"></td>
+                    <td style="padding:15px;">
+                        <a th:href="@{/pacientes/{id}(id=${paciente.id})}">
+                            Ver detalles
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

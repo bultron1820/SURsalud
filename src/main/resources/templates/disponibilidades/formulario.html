@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar disponibilidad - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Registrar disponibilidad médica</h1>
+
+    <form th:action="@{/disponibilidades/guardar}"
+          th:object="${disponibilidad}" method="post">
+
+        <label>Médico:</label>
+        <select name="medico.id" required>
+            <option value="">Seleccione un médico</option>
+            <option th:each="medico : ${medicos}"
+                    th:value="${medico.id}"
+                    th:text="${medico.usuario.nombre}">
+            </option>
+        </select>
+
+        <label>Fecha:</label>
+        <input type="date" name="fecha" required>
+
+        <label>Hora de inicio:</label>
+        <input type="time" name="horaInicio" required>
+
+        <label>Hora de finalización:</label>
+        <input type="time" name="horaFin" required>
+
+        <button type="submit">Guardar disponibilidad</button>
+    </form>
+
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+
+    <a th:href="@{/disponibilidades}">Volver</a>
+</div>
+</body>
+</html>

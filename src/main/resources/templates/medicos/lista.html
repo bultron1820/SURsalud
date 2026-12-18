@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Médicos - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Médicos disponibles</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+
+    <p th:if="${#lists.isEmpty(medicos)}">
+        No hay médicos registrados.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(medicos)}">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+            <th>Registro profesional</th>
+            <th>Correo</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="medico : ${medicos}">
+            <td th:text="${medico.usuario.nombre}"></td>
+            <td th:text="${medico.especialidad}"></td>
+            <td th:text="${medico.registroProfesional}"></td>
+            <td th:text="${medico.usuario.email}"></td>
+            <td>
+                <a th:href="@{/medicos/{id}(id=${medico.id})}">
+                    Ver detalles
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

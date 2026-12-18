@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Citas médicas - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Gestión de citas médicas</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <br><br>
+    <a th:href="@{/citas/nueva}">Solicitar nueva cita</a>
+
+    <p th:if="${#lists.isEmpty(citas)}">
+        No hay citas registradas.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(citas)}">
+        <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Fecha y hora</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cita : ${citas}">
+            <td th:text="${cita.paciente.usuario.nombre}"></td>
+            <td th:text="${cita.medico.usuario.nombre}"></td>
+            <td th:text="${#temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${cita.estado}"></td>
+            <td>
+                <a th:href="@{/citas/{id}(id=${cita.id})}">
+                    Ver detalles
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

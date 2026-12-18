@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de cita - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Detalle de la cita</h1>
+
+    <p><strong>Paciente:</strong>
+        <span th:text="${cita.paciente.usuario.nombre}"></span>
+    </p>
+
+    <p><strong>Médico:</strong>
+        <span th:text="${cita.medico.usuario.nombre}"></span>
+    </p>
+
+    <p><strong>Especialidad:</strong>
+        <span th:text="${cita.medico.especialidad}"></span>
+    </p>
+
+    <p><strong>Fecha:</strong>
+        <span th:text="${#temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+    </p>
+
+    <p><strong>Motivo:</strong>
+        <span th:text="${cita.motivo}"></span>
+    </p>
+
+    <p><strong>Estado:</strong>
+        <span th:text="${cita.estado}"></span>
+    </p>
+
+    <form th:if="${cita.estado.name() != 'CANCELADA' and cita.estado.name() != 'ATENDIDA'}"
+          th:action="@{/citas/cancelar/{id}(id=${cita.id})}"
+          method="post">
+        <button type="submit">Cancelar cita</button>
+    </form>
+
+    <br>
+    <a th:href="@{/citas}">Volver a las citas</a>
+    <br><br>
+    <a th:href="@{/inicio}">Volver al inicio</a>
+</div>
+</body>
+</html>

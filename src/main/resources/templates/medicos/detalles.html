@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del médico - SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="panel">
+    <h1>Información del médico</h1>
+
+    <p><strong>Nombre:</strong>
+        <span th:text="${medico.usuario.nombre}"></span>
+    </p>
+
+    <p><strong>Correo:</strong>
+        <span th:text="${medico.usuario.email}"></span>
+    </p>
+
+    <p><strong>Especialidad:</strong>
+        <span th:text="${medico.especialidad}"></span>
+    </p>
+
+    <p><strong>Registro profesional:</strong>
+        <span th:text="${medico.registroProfesional}"></span>
+    </p>
+
+    <p><strong>Estado:</strong>
+        <span th:text="${medico.activo ? 'Activo' : 'Inactivo'}"></span>
+    </p>
+
+    <a th:href="@{/medicos}">Volver a médicos</a>
+    <br><br>
+    <a th:href="@{/inicio}">Volver al inicio</a>
+</div>
+</body>
+</html>

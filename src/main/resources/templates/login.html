@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | SURSalud</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <h1>SURSalud</h1>
+        <p>Tu salud, nuestra prioridad</p>
+
+        <h2>Iniciar sesión</h2>
+
+        <div class="mensaje error" th:if="${param.error}">
+            Correo o contraseña incorrectos.
+        </div>
+
+        <div class="mensaje correcto" th:if="${param.registroExitoso}">
+            ¡Registro completado! Ya puedes iniciar sesión.
+        </div>
+
+        <div class="mensaje correcto" th:if="${param.logout}">
+            Has cerrado sesión correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <label>Correo electrónico</label>
+            <input type="email" name="username"
+                   placeholder="Ingresa tu correo" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password"
+                   placeholder="Ingresa tu contraseña" required>
+
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <p>¿No tienes cuenta?</p>
+        <a th:href="@{/registro}">Regístrate aquí</a>
+    </div>
+
+</body>
+</html>
